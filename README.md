@@ -30,6 +30,11 @@ Here’s what else you can expect from Coop:
 - Extensibility — You can turn any callback-based function into a task function.
   If the callback-based function is non-blocking, so will the task function be.
 
+> [!TIP]
+> Neovim 0.13 comes with its own coroutine-based concurrency framework:
+> [vim.async](https://neovim.io/doc/user/lua-async/).
+> I recommend that you use that.
+
 ## ⚡️ Requirements
 
 - Neovim 0.10+
@@ -506,6 +511,14 @@ You may however convert coroutine functions to task functions with
 `coop.task-utils.co_to_tf`.
 
 ## ✅ Comparison to similar tools
+
+### vim.async
+
+`vim.async` is the recommended asynchronous framework since Neovim 0.13, because
+it is built into Neovim and comes with the core team’s support.
+In many respects, it works similarly to Coop.
+
+I am glad that Coop’s ideas have inspired vim.async.
 
 ### Nio
 
