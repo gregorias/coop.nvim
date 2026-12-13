@@ -18,7 +18,8 @@ It’s like async/await in some other languages.
 
 Coop was designed with the following principles:
 
-- Be simple. [Coop should be easy to explain.](How%20it%20works.md)
+- Be simple.
+  [Coop should be easy to explain.](How%20it%20works.md)
 - Stay close to native Lua coroutines and Lua’s idioms.
 - Come with batteries included for Neovim.
 
@@ -26,9 +27,8 @@ Here’s what else you can expect from Coop:
 
 - True parallelism with a rich set of control operators.
 - A flexible cancellation mechanism.
-- Extensibility — You can turn any callback-based function into a task
-  function. If the callback-based function is non-blocking, so will the task
-  function be.
+- Extensibility — You can turn any callback-based function into a task function.
+  If the callback-based function is non-blocking, so will the task function be.
 
 ## ⚡️ Requirements
 
@@ -56,7 +56,8 @@ This section is a Coop tutorial by example.
 
 ### Hello, world
 
-Let’s start with the hello world of asynchronicity: reading a file.
+Let’s start with the hello world of asynchronicity:
+reading a file.
 Below is an end-to-end code that shows how to concurrently read two files with
 Coop:
 
@@ -91,12 +92,13 @@ print(foo_task:await(1000), bar_task:await(1000))
 
 ### Advanced examples
 
-For more advanced examples, check out [`lua/coop/examples.lua`](/lua/coop/examples.lua):
+For more advanced examples, check out
+[`lua/coop/examples.lua`](/lua/coop/examples.lua):
 
 [`search_for_readme`](https://github.com/gregorias/coop.nvim/blob/0e2082500707f2a143ff924ad36577c348148517/lua/coop/examples.lua#L40)
 shows filesystem operations.
-Although `search_for_readme` is non-blocking, it looks _exactly_
-like its synchronous counterpart would look like.
+Although `search_for_readme` is non-blocking, it looks _exactly_ like its
+synchronous counterpart would look like.
 One tiny caveat is that you need to spawn it in your main, synchronous thread
 with `coop.spawn(search_for_readme)`.
 
@@ -107,8 +109,9 @@ It launches parallel timers with `coop.spawn` and uses a
 completes.
 
 [`run_parallel_search`](https://github.com/gregorias/coop.nvim/blob/0e2082500707f2a143ff924ad36577c348148517/lua/coop/examples.lua#L98)
-is the final example. It shows the flexible cancellation mechanism together
-with error handling through `copcall`.
+is the final example.
+It shows the flexible cancellation mechanism together with error handling
+through `copcall`.
 
 ## 🦮 Interface guide
 
@@ -117,8 +120,8 @@ This section introduces the essential interfaces.
 In Coop, the two main abstractions are **task functions** and **tasks**.
 **Task functions** are regular Lua functions that may call `task.yield`.
 Task functions are effectively asynchronous functions.
-Whenever you see a function in Coop that’s annotated with `@async`, it is a
-task function.
+Whenever you see a function in Coop that’s annotated with `@async`, it is a task
+function.
 You may nest task functions freely like you would nest regular functions.
 
 The main caveat for **task functions** is that to run them in your top-level
@@ -172,8 +175,8 @@ task.status
 task.running
 ```
 
-There’s also `pyield` variant of `yield` that returns `success, results`
-instead of throwing an error.
+There’s also `pyield` variant of `yield` that returns `success, results` instead
+of throwing an error.
 
 Instead of `task.create`, you should usually use `coop.spawn`, which creates a
 new task and resumes it.
@@ -248,8 +251,9 @@ function task.pawait(self)
 end
 ```
 
-Tasks implement a call operator that calls `await`. This allows for a fluent
-interface where tasks appear as if they were regular task functions:
+Tasks implement a call operator that calls `await`.
+This allows for a fluent interface where tasks appear as if they were regular
+task functions:
 
 ```lua
 local get_result_1 = coop.spawn(compute, 100)
@@ -257,13 +261,14 @@ local get_result_2 = coop.spawn(compute, 200)
 local result = get_result_1()
 ```
 
-The essential task-related functions live in `coop.task` and `coop.task-utils` modules.
+The essential task-related functions live in `coop.task` and `coop.task-utils`
+modules.
 
 ## 📙 Library reference
 
 ### `coop.control`
 
-[The `coop.control` module](https://github.com/gregorias/coop.nvim/blob/main/lua/coop/control.lua)
+[The `coop.control` module](https://github.com/gregorias/coop.nvim/blob/main/lua/coop/control.lua)
 provides utilities for combining task functions and awaitables.
 
 <details>
@@ -344,15 +349,15 @@ M.as_completed = function(tasks) end
 
 ### `coop.lsp.client`
 
-[The `coop.lsp.client` module](https://github.com/gregorias/coop.nvim/blob/main/lua/coop/lsp/client.lua)
+[The `coop.lsp.client` module](https://github.com/gregorias/coop.nvim/blob/main/lua/coop/lsp/client.lua)
 provides a task function implementation for
-[`Client:request`](https://neovim.io/doc/user/lsp.html#Client%3Arequest()).
+[`Client:request`](<https://neovim.io/doc/user/lsp.html#Client%3Arequest()>).
 
 ### `coop.mpsc-queue`
 
-[The `mpsc-queue` module](https://github.com/gregorias/coop.nvim/blob/main/lua/coop/mpsc-queue.lua)
-provides a multiple-producer single-consumer concurrent
-queue with an asynchronous `pop` method.
+[The `mpsc-queue` module](https://github.com/gregorias/coop.nvim/blob/main/lua/coop/mpsc-queue.lua)
+provides a multiple-producer single-consumer concurrent queue with an
+asynchronous `pop` method.
 
 <details>
 
@@ -387,7 +392,7 @@ end)
 
 ### `coop.subprocess`
 
-[The `subprocess` module](https://github.com/gregorias/coop.nvim/blob/main/lua/coop/subprocess.lua)
+[The `subprocess` module](https://github.com/gregorias/coop.nvim/blob/main/lua/coop/subprocess.lua)
 provides a way to launch subprocesses and control their I/O with task functions.
 
 <details>
@@ -419,29 +424,29 @@ coop.spawn(pass_printf_to_cat)
 
 ### `coop.ui`
 
-[The `ui` module](https://github.com/gregorias/coop.nvim/blob/main/lua/coop/ui.lua)
-provides task function versions of functions in
-[`vim.ui`][Neovim UI] (`input` and `select`).
+[The `ui` module](https://github.com/gregorias/coop.nvim/blob/main/lua/coop/ui.lua)
+provides task function versions of functions in [`vim.ui`][Neovim UI] (`input`
+and `select`).
 
 ### `coop.uv`
 
-[The `uv` module](https://github.com/gregorias/coop.nvim/blob/main/lua/coop/uv.lua)
+[The `uv` module](https://github.com/gregorias/coop.nvim/blob/main/lua/coop/uv.lua)
 provides task function versions of asynchronous functions in
-[`vim.uv`][Neovim UV].
+[`vim.uv`][Neovim UV].
 
 ### `coop.uv-utils`
 
-[The `uv-utils` module](https://github.com/gregorias/coop.nvim/blob/main/lua/coop/uv-utils.lua)
+[The `uv-utils` module](https://github.com/gregorias/coop.nvim/blob/main/lua/coop/uv-utils.lua)
 provides the following:
 
 - `sleep`, a function that puts the running thread to sleep for a number of
   milliseconds.
-- `StreamReader` and `StreamWriter`, two wrappers that turn callback-based
-  Libuv streams (`uv_stream_t`) into objects with asynchronous task functions.
+- `StreamReader` and `StreamWriter`, two wrappers that turn callback-based Libuv
+  streams (`uv_stream_t`) into objects with asynchronous task functions.
 
 ### `coop.vim`
 
-[The `vim` module](https://github.com/gregorias/coop.nvim/blob/main/lua/coop/vim.lua)
+[The `vim` module](https://github.com/gregorias/coop.nvim/blob/main/lua/coop/vim.lua)
 provide the task function version `vim.system`.
 
 <details>
@@ -475,8 +480,8 @@ assert(result == "Hello, world!")
 ### How do I block until an asynchronous function is done in synchronous code?
 
 Asynchronous code doesn’t mix with synchronous functions.
-If you need to wait in your synchronous code until an asynchronous task is
-done, Coop implements a busy-waiting mechanism based on `vim.wait`:
+If you need to wait in your synchronous code until an asynchronous task is done,
+Coop implements a busy-waiting mechanism based on `vim.wait`:
 
 ```lua
 --- This is a synchronous function.
@@ -506,22 +511,25 @@ You may however convert coroutine functions to task functions with
 
 Overall, [Nio] seems like a solid asynchronous framework.
 
-I started Coop before I knew about Nio, and I continued building Coop, because
-I thought I could make a design and implementation that are clearer and more
+I started Coop before I knew about Nio, and I continued building Coop, because I
+thought I could make a design and implementation that are clearer and more
 principled.
-The litmus test for me was whether I would be able to write [a guide](How%20it%20works.md) into the
-internals that is easy to follow for someone that knows coroutines.
+The litmus test for me was whether I would be able to write
+[a guide](How%20it%20works.md) into the internals that is easy to follow for
+someone that knows coroutines.
 
 In terms of features, Coop has a more powerful cancellation mechanism.
 In Coop, task cancellation causes an error to be thrown in the affected task.
-This allows the programmer to implement any custom cancellation logic, e.g., cancelling child tasks or unloading resources.
-As far as I can tell, **Nio doesn’t let you safely unload resources upon cancellation** as
-[it just makes the task dead](https://github.com/nvim-neotest/nvim-nio/blob/a428f309119086dc78dd4b19306d2d67be884eee/lua/nio/tasks.lua#L113-L116).
+This allows the programmer to implement any custom cancellation logic, e.g.,
+cancelling child tasks or unloading resources.
+As far as I can tell, **Nio doesn’t let you safely unload resources upon
+cancellation** as
+[it just makes the task dead](https://github.com/nvim-neotest/nvim-nio/blob/a428f309119086dc78dd4b19306d2d67be884eee/lua/nio/tasks.lua#L113-L116).
 
 ### Plenary Async
 
 Plenary async is effectively broken as
-[it doesn’t support nesting](https://github.com/nvim-lua/plenary.nvim/issues/395).
+[it doesn’t support nesting](https://github.com/nvim-lua/plenary.nvim/issues/395).
 
 ## 🙏 Acknowledgments
 
@@ -530,10 +538,12 @@ The SVG from the logo comes from
 
 ## 🔗 See also
 
-- [Coerce](https://github.com/gregorias/coerce.nvim) — My Neovim plugin for case conversion.
-- [Toggle](https://github.com/gregorias/toggle.nvim) — My Neovim plugin for toggling options.
-- [Coop’s design was presented as an approach structured concurrency in Neovim.](https://github.com/neovim/neovim/issues/19624#issuecomment-2466700118)
-- [Reddit thread](https://www.reddit.com/r/neovim/comments/1gnz7tl/beta_coopnvim_a_structured_concurrency_plugin_for/)
+- [Coerce](https://github.com/gregorias/coerce.nvim) — My Neovim plugin for case
+  conversion.
+- [Toggle](https://github.com/gregorias/toggle.nvim) — My Neovim plugin for
+  toggling options.
+- [Coop’s design was presented as an approach structured concurrency in Neovim.](https://github.com/neovim/neovim/issues/19624#issuecomment-2466700118)
+- [Reddit thread](https://www.reddit.com/r/neovim/comments/1gnz7tl/beta_coopnvim_a_structured_concurrency_plugin_for/)
 
 [Lazy]: https://github.com/folke/lazy.nvim
 [Nio]: https://github.com/nvim-neotest/nvim-nio
