@@ -452,7 +452,7 @@ provides the following:
 ### `coop.vim`
 
 [The `vim` module](https://github.com/gregorias/coop.nvim/blob/main/lua/coop/vim.lua)
-provide the task function version `vim.system`.
+provides the task function version of `vim.system`.
 
 <details>
 
